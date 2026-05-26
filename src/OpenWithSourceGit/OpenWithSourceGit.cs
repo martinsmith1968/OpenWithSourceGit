@@ -40,6 +40,7 @@ namespace OpenWithSourceGit
         /// </summary>
         private OpenWithSourceGit(AsyncPackage package, OleMenuCommandService commandService)
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
             _dte = Package.GetGlobalService(typeof(DTE)) as DTE2;
 
             this.package = package ?? throw new ArgumentNullException(nameof(package));
@@ -93,13 +94,15 @@ namespace OpenWithSourceGit
                 var options = (package as OpenWithSourceGitPackage)?.Options;
                 var allowSearchParentFolders = options?.AllowSearchParentFolders ?? false;
 
-                var command = $"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\\SourceGit\\update.exe";
-                var gitFolder = GitRepository.GetFromSelection(_dte, allowSearchParentFolders);
-                var arguments = $"--processStart=SourceGit.exe --process-start-args=\"-p \"{gitFolder}\"";
+                var executablePath = options?.ExecutablePath;
+                var command = string.IsNullOrWhiteSpace(executablePath)
+                    ? Options.OptionsPage.DefaultExecutablePath
+                    : executablePath;
 
-                var start = new ProcessStartInfo(command, arguments)
+                var gitFolder = GitRepository.GetFromSelection(_dte, allowSearchParentFolders);
+
+                var start = new ProcessStartInfo(command, $"\"{gitFolder}\"")
                 {
-                    LoadUserProfile = true,
                     UseShellExecute = false
                 };
 
