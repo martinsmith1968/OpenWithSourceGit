@@ -1,6 +1,6 @@
-﻿using System.IO;
+using System.IO;
 
-namespace OpenWithGitKraken.Tests.Setup
+namespace OpenWithSourceGit.Tests.Setup
 {
     public static class TestRepositoriesSetup
     {

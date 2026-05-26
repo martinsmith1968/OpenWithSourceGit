@@ -1,12 +1,12 @@
 using EnvDTE;
 using EnvDTE80;
 using Moq;
-using OpenWithGitKraken.Tests.Fixtures;
-using OpenWithGitKraken.Tests.Setup;
-using OpenWithGitKraken.Utils;
+using OpenWithSourceGit.Tests.Fixtures;
+using OpenWithSourceGit.Tests.Setup;
+using OpenWithSourceGit.Utils;
 using Xunit;
 
-namespace OpenWithGitKraken.Tests
+namespace OpenWithSourceGit.Tests
 {
     [VsTestSettings(UIThread = true)]
     [Collection(CollectionName.SetupTestRepositories)]

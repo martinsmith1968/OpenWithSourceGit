@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<Extern href="stdidcmd.h"/>
+	<Extern href="vsshlids.h"/>
+
+	<Commands package="guidOpenWithSourceGitPackage">
+		<Groups>
+			<Group guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitGroup" />
+		</Groups>
+		<Buttons>
+			<Button guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitButton" type="Button">
+				<Icon guid="guidImages" id="SourceGitMenuIcon" />
+				<Strings>
+					<ButtonText>Open With SourceGit</ButtonText>
+				</Strings>
+			</Button>
+		</Buttons>
+		<Bitmaps>
+			<Bitmap guid="guidImages" href="Resources\SourceGit-menu-icon.png" usedList="SourceGitMenuIcon"/>
+		</Bitmaps>
+	</Commands>
+
+	<CommandPlacements>
+		<!-- group placement on solution context menu -->
+		<CommandPlacement guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitGroup" priority="0x0600">
+			<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_SOLNNODE"/>
+		</CommandPlacement>
+
+		<!-- group placement on project context menu -->
+		<CommandPlacement guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitGroup" priority="0x0600">
+			<!-- project context menu -->
+			<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_PROJNODE"/>
+		</CommandPlacement>
+		<CommandPlacement guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitGroup" priority="0x0600">
+			<!-- web project context menu -->
+			<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_WEBPROJECT"/>
+		</CommandPlacement>
+
+		<!-- button placement -->
+		<CommandPlacement guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitButton" priority="0x0100" >
+			<Parent guid="guidOpenWithSourceGitPackageCmdSet" id="OpenWithSourceGitGroup"/>
+		</CommandPlacement>
+	</CommandPlacements>
+
+	<Symbols>
+		<!-- package guid. -->
+		<GuidSymbol name="guidOpenWithSourceGitPackage" value="{bdc0ff4d-06dc-48c1-b8c1-5674a6fc19d0}" />
+
+		<!-- menu commands group guid -->
+		<GuidSymbol name="guidOpenWithSourceGitPackageCmdSet" value="{07eba17a-57a2-465e-b9b9-6aa91293a3f8}">
+			<IDSymbol name="OpenWithSourceGitGroup" value="0x1000" />
+			<IDSymbol name="OpenWithSourceGitButton" value="0x0100" />
+		</GuidSymbol>
+
+		<!-- images guid -->
+		<GuidSymbol name="guidImages" value="{2c72657a-90e3-4558-846c-be739b8b4995}" >
+			<IDSymbol name="SourceGitMenuIcon" value="1" />
+		</GuidSymbol>
+	</Symbols>
+</CommandTable>

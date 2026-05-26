@@ -1,6 +1,6 @@
-using OpenWithGitKraken.Tests.Setup;
+using OpenWithSourceGit.Tests.Setup;
 
-namespace OpenWithGitKraken.Tests.Fixtures
+namespace OpenWithSourceGit.Tests.Fixtures
 {
     public class RepositoriesFixture
     {

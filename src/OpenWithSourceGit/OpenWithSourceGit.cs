@@ -1,19 +1,19 @@
-﻿using Microsoft.VisualStudio.Shell;
+using Microsoft.VisualStudio.Shell;
 using System;
 using System.ComponentModel.Design;
 using System.Diagnostics;
 using EnvDTE;
 using EnvDTE80;
-using OpenWithGitKraken.Utils;
+using OpenWithSourceGit.Utils;
 using Process = System.Diagnostics.Process;
 using Task = System.Threading.Tasks.Task;
 
-namespace OpenWithGitKraken
+namespace OpenWithSourceGit
 {
     /// <summary>
     /// Command handler
     /// </summary>
-    internal sealed class OpenWithGitKraken
+    internal sealed class OpenWithSourceGit
     {
         /// <summary>
         /// Command ID.
@@ -36,9 +36,9 @@ namespace OpenWithGitKraken
         private readonly DTE2 _dte;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OpenWithGitKraken"/> class.
+        /// Initializes a new instance of the <see cref="OpenWithSourceGit"/> class.
         /// </summary>
-        private OpenWithGitKraken(AsyncPackage package, OleMenuCommandService commandService)
+        private OpenWithSourceGit(AsyncPackage package, OleMenuCommandService commandService)
         {
             _dte = Package.GetGlobalService(typeof(DTE)) as DTE2;
 
@@ -53,7 +53,7 @@ namespace OpenWithGitKraken
         /// <summary>
         /// Gets the instance of the command.
         /// </summary>
-        public static OpenWithGitKraken Instance
+        public static OpenWithSourceGit Instance
         {
             get;
             private set;
@@ -78,7 +78,7 @@ namespace OpenWithGitKraken
             await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(package.DisposalToken);
 
             OleMenuCommandService commandService = await package.GetServiceAsync(typeof(IMenuCommandService)) as OleMenuCommandService;
-            Instance = new OpenWithGitKraken(package, commandService);
+            Instance = new OpenWithSourceGit(package, commandService);
         }
 
         /// <summary>
@@ -90,12 +90,12 @@ namespace OpenWithGitKraken
 
             try
             {
-                var options = (package as OpenWithGitKrakenPackage)?.Options;
+                var options = (package as OpenWithSourceGitPackage)?.Options;
                 var allowSearchParentFolders = options?.AllowSearchParentFolders ?? false;
 
-                var command = $"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\\gitkraken\\update.exe";
+                var command = $"{Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)}\\SourceGit\\update.exe";
                 var gitFolder = GitRepository.GetFromSelection(_dte, allowSearchParentFolders);
-                var arguments = $"--processStart=gitkraken.exe --process-start-args=\"-p \"{gitFolder}\"";
+                var arguments = $"--processStart=SourceGit.exe --process-start-args=\"-p \"{gitFolder}\"";
 
                 var start = new ProcessStartInfo(command, arguments)
                 {

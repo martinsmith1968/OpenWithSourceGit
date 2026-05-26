@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using Microsoft.VisualStudio.Shell;
 
-namespace OpenWithGitKraken.Options
+namespace OpenWithSourceGit.Options
 {
     public class OptionsPage : DialogPage
     {

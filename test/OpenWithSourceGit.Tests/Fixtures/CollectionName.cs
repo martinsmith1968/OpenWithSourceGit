@@ -1,4 +1,4 @@
-﻿namespace OpenWithGitKraken.Tests.Fixtures
+namespace OpenWithSourceGit.Tests.Fixtures
 {
     public class CollectionName
     {

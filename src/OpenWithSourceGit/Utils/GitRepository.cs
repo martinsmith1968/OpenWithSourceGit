@@ -5,7 +5,7 @@ using EnvDTE;
 using EnvDTE80;
 using Microsoft.VisualStudio.Shell;
 
-namespace OpenWithGitKraken.Utils
+namespace OpenWithSourceGit.Utils
 {
     public class GitRepository
     {

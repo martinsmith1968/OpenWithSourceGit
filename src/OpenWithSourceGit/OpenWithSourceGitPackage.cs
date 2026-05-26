@@ -1,23 +1,23 @@
-﻿using Microsoft.VisualStudio.Shell;
-using OpenWithGitKraken.Options;
+using Microsoft.VisualStudio.Shell;
+using OpenWithSourceGit.Options;
 using System;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Task = System.Threading.Tasks.Task;
 
-namespace OpenWithGitKraken
+namespace OpenWithSourceGit
 {
     /// <summary>
     /// This is the class that implements the package exposed by this assembly.
     /// </summary>
     [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
-    [Guid(OpenWithGitKrakenPackage.PackageGuidString)]
+    [Guid(OpenWithSourceGitPackage.PackageGuidString)]
     [ProvideMenuResource("Menus.ctmenu", 1)]
-    [ProvideOptionPage(typeof(OptionsPage), "Open With GitKraken", "General", 0, 0, true)]
-    public sealed class OpenWithGitKrakenPackage : AsyncPackage
+    [ProvideOptionPage(typeof(OptionsPage), "Open With SourceGit", "General", 0, 0, true)]
+    public sealed class OpenWithSourceGitPackage : AsyncPackage
     {
         /// <summary>
-        /// OpenWithGitKrakenPackage GUID string.
+        /// OpenWithSourceGitPackage GUID string.
         /// </summary>
         public const string PackageGuidString = "bdc0ff4d-06dc-48c1-b8c1-5674a6fc19d0";
 
@@ -31,7 +31,7 @@ namespace OpenWithGitKraken
         protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress<ServiceProgressData> progress)
         {
             await this.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
-            await OpenWithGitKraken.InitializeAsync(this);
+            await OpenWithSourceGit.InitializeAsync(this);
         }
 
         #endregion
